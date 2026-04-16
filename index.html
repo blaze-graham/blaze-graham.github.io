@@ -1,722 +1,123 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blaze Graham — Chief of Staff & Director of Business Operations</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+Blaze Graham
 
-:root {
-  --blue:    #1682C5;
-  --blue-lt: #3DA0E0;
-  --navy:    #0B2A3D;
-  --dark:    #0A0F14;
-  --panel:   #111820;
-  --card:    #162130;
-  --mid:     #8A9BB0;
-  --light:   #C8D8E8;
-  --white:   #F4F8FC;
-  --rule:    rgba(255,255,255,0.08);
-}
 
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Outfit', sans-serif;
-  background: var(--dark);
-  color: var(--light);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 20px 60px;
-  display: flex; justify-content: space-between; align-items: center;
-  background: rgba(10,15,20,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--rule);
-  transition: padding 0.3s;
-}
-
-.nav-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px; font-weight: 600;
-  color: var(--white);
-  letter-spacing: 0.02em;
-}
-.nav-logo span { color: var(--blue); }
-
-.nav-links { display: flex; gap: 36px; }
-.nav-links a {
-  font-size: 12px; font-weight: 400;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--mid); text-decoration: none;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--white); }
-
-.nav-cta {
-  font-size: 11.5px; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--blue) !important;
-  border: 1px solid var(--blue);
-  padding: 8px 20px;
-  transition: background 0.2s, color 0.2s !important;
-}
-.nav-cta:hover { background: var(--blue) !important; color: var(--white) !important; }
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: flex; align-items: center;
-  padding: 120px 60px 80px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-bg {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(22,130,197,0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(11,42,61,0.5) 0%, transparent 60%);
-}
-
-.hero-grid {
-  position: absolute; inset: 0; opacity: 0.03;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.hero-content { position: relative; z-index: 1; max-width: 760px; }
-
-.hero-eyebrow {
-  font-size: 11px; font-weight: 500;
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--blue); margin-bottom: 24px;
-  opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
-}
-
-.hero-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(56px, 8vw, 96px);
-  font-weight: 300; line-height: 1.0;
-  color: var(--white); letter-spacing: -1px;
-  margin-bottom: 8px;
-  opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
-}
-.hero-name strong { font-weight: 600; color: var(--blue); }
-
-.hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 300; font-style: italic;
-  color: var(--mid); margin-bottom: 36px;
-  opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
-}
-
-.hero-summary {
-  font-size: 16px; font-weight: 300;
-  color: var(--light); line-height: 1.8;
-  max-width: 600px; margin-bottom: 48px;
-  opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
-}
-
-.hero-metrics {
-  display: flex; gap: 48px; margin-bottom: 52px;
-  opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
-}
-.hm { border-left: 2px solid var(--blue); padding-left: 16px; }
-.hm-val {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px; font-weight: 500;
-  color: var(--white); line-height: 1;
-}
-.hm-lbl {
-  font-size: 10px; font-weight: 400;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--mid); margin-top: 4px;
-}
-
-.hero-ctas {
-  display: flex; gap: 16px;
-  opacity: 0; animation: fadeUp 0.7s 0.95s forwards;
-}
-.btn-primary {
-  display: inline-block;
-  background: var(--blue); color: var(--white);
-  font-size: 12px; font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 14px 32px; text-decoration: none;
-  transition: background 0.2s, transform 0.2s;
-}
-.btn-primary:hover { background: var(--blue-lt); transform: translateY(-1px); }
-.btn-outline {
-  display: inline-block;
-  border: 1px solid rgba(255,255,255,0.2); color: var(--light);
-  font-size: 12px; font-weight: 400;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 14px 32px; text-decoration: none;
-  transition: border-color 0.2s, color 0.2s, transform 0.2s;
-}
-.btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── SECTIONS SHARED ── */
-section { padding: 100px 60px; }
-.section-inner { max-width: 1100px; margin: 0 auto; }
-
-.section-label {
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.26em; text-transform: uppercase;
-  color: var(--blue); margin-bottom: 16px;
-  display: flex; align-items: center; gap: 14px;
-}
-.section-label::before {
-  content: ''; width: 32px; height: 1px;
-  background: var(--blue); flex-shrink: 0;
-}
-
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 5vw, 52px);
-  font-weight: 300; color: var(--white);
-  line-height: 1.1; margin-bottom: 48px;
-}
-.section-title em { font-style: italic; color: var(--blue); }
-
-/* ── ABOUT ── */
-#about { background: var(--panel); }
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px; align-items: start;
-}
-
-.about-text p {
-  font-size: 15px; font-weight: 300;
-  color: var(--light); line-height: 1.85;
-  margin-bottom: 20px;
-}
-.about-text p:last-child { margin-bottom: 0; }
-
-.about-right { display: flex; flex-direction: column; gap: 20px; }
-
-.about-card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  padding: 24px 28px;
-  border-left: 3px solid var(--blue);
-}
-.about-card-label {
-  font-size: 9px; font-weight: 600;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--blue); margin-bottom: 8px;
-}
-.about-card-text {
-  font-size: 13px; font-weight: 300;
-  color: var(--light); line-height: 1.7;
-}
-
-/* ── EXPERIENCE ── */
-#experience { background: var(--dark); }
-
-.exp-item {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 48px;
-  padding: 40px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.exp-item:first-of-type { padding-top: 0; }
-.exp-item:last-of-type { border-bottom: none; padding-bottom: 0; }
-
-.exp-left { }
-.exp-company {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px; font-weight: 600;
-  color: var(--white); margin-bottom: 4px;
-  line-height: 1.2;
-}
-.exp-dates {
-  font-size: 11px; font-weight: 400;
-  color: var(--mid); letter-spacing: 0.06em;
-  margin-bottom: 4px;
-}
-.exp-location {
-  font-size: 11px; font-weight: 300;
-  color: rgba(138,155,176,0.6);
-}
-
-.exp-right { }
-.exp-role {
-  font-size: 14px; font-weight: 500;
-  color: var(--blue); letter-spacing: 0.04em;
-  margin-bottom: 16px;
-}
-.exp-sub-role {
-  font-size: 12.5px; font-weight: 300;
-  color: var(--mid); font-style: italic;
-  margin-top: -8px; margin-bottom: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(255,255,255,0.07);
-}
-
-.exp-bullets { list-style: none; }
-.exp-bullets li {
-  font-size: 13.5px; font-weight: 300;
-  color: var(--light); line-height: 1.68;
-  padding-left: 16px; position: relative;
-  margin-bottom: 8px;
-}
-.exp-bullets li::before {
-  content: ''; position: absolute;
-  left: 0; top: 8px;
-  width: 4px; height: 4px;
-  border-radius: 50%; background: var(--blue);
-}
-
-/* ── SKILLS ── */
-#skills { background: var(--panel); }
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.skill-card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  padding: 28px 28px 24px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.skill-card:hover { border-color: rgba(22,130,197,0.4); transform: translateY(-2px); }
-
-.skill-card-icon {
-  width: 36px; height: 36px;
-  background: rgba(22,130,197,0.12);
-  border: 1px solid rgba(22,130,197,0.2);
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 16px;
-  font-size: 16px;
-}
-
-.skill-card-title {
-  font-size: 12px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--white); margin-bottom: 14px;
-}
-
-.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.skill-tag {
-  font-size: 11px; font-weight: 300;
-  color: var(--mid);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
-  padding: 4px 10px;
-}
-
-/* ── CONTACT ── */
-#contact { background: var(--dark); }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: start;
-}
-
-.contact-text {
-  font-size: 15px; font-weight: 300;
-  color: var(--light); line-height: 1.8;
-  margin-bottom: 40px;
-}
-
-.contact-items { display: flex; flex-direction: column; gap: 20px; }
-.contact-item { display: flex; align-items: flex-start; gap: 16px; }
-.contact-icon {
-  width: 40px; height: 40px; flex-shrink: 0;
-  background: rgba(22,130,197,0.1);
-  border: 1px solid rgba(22,130,197,0.2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-}
-.contact-item-label {
-  font-size: 9px; font-weight: 600;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--blue); margin-bottom: 3px;
-}
-.contact-item-val {
-  font-size: 14px; font-weight: 300;
-  color: var(--white);
-}
-
-.contact-right {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  padding: 40px;
-}
-.contact-right-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px; font-weight: 400;
-  color: var(--white); margin-bottom: 8px;
-}
-.contact-right-sub {
-  font-size: 13px; font-weight: 300;
-  color: var(--mid); margin-bottom: 28px;
-  line-height: 1.7;
-}
-.contact-links { display: flex; flex-direction: column; gap: 12px; }
-.contact-link {
-  display: flex; align-items: center; gap: 12px;
-  font-size: 13px; font-weight: 400;
-  color: var(--light); text-decoration: none;
-  padding: 14px 18px;
-  border: 1px solid var(--rule);
-  transition: border-color 0.2s, color 0.2s;
-}
-.contact-link:hover { border-color: var(--blue); color: var(--blue); }
-.contact-link-arrow { margin-left: auto; color: var(--blue); }
-
-/* ── FOOTER ── */
-footer {
-  background: var(--panel);
-  border-top: 1px solid var(--rule);
-  padding: 32px 60px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.footer-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px; font-weight: 500;
-  color: var(--mid);
-}
-.footer-name span { color: var(--blue); }
-.footer-copy {
-  font-size: 11px; font-weight: 300;
-  color: rgba(138,155,176,0.5);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  nav { padding: 18px 28px; }
-  .nav-links { display: none; }
-  .hero { padding: 100px 28px 60px; }
-  .hero-metrics { gap: 28px; }
-  section { padding: 72px 28px; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-  .skills-grid { grid-template-columns: 1fr; }
-  .exp-item { grid-template-columns: 1fr; gap: 16px; }
-  footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px; }
-}
-</style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Blaze <span>Graham</span></div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact" class="nav-cta">Contact</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Chief of Staff &nbsp;·&nbsp; Director of Business Operations</div>
-    <div class="hero-name">Blaze<br><strong>Graham</strong></div>
-    <div class="hero-title">Strategic Operations &amp; Executive Partnership</div>
-    <p class="hero-summary">Senior operations executive with 15+ years serving as the strategic and executional right hand to senior leadership. I build the systems, operating cadence, and cross-functional infrastructure that allow organizations to scale — and the people within them to lead.</p>
-    <div class="hero-metrics">
-      <div class="hm">
-        <div class="hm-val">$55M</div>
-        <div class="hm-lbl">Revenue Scaled</div>
-      </div>
-      <div class="hm">
-        <div class="hm-val">3×</div>
-        <div class="hm-lbl">Headcount Growth</div>
-      </div>
-      <div class="hm">
-        <div class="hm-val">15+</div>
-        <div class="hm-lbl">Years Experience</div>
-      </div>
-    </div>
-    <div class="hero-ctas">
-      <a href="#experience" class="btn-primary">View Experience</a>
-      <a href="#contact" class="btn-outline">Get in Touch</a>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-inner">
-    <div class="section-label">About</div>
-    <h2 class="section-title">Operator. Strategist.<br><em>Force Multiplier.</em></h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a Director of Business Operations and Chief of Staff-level operator with 15+ years of experience building the systems, teams, and processes that allow organizations to scale. I specialize in serving as the operational right hand to founders and senior leadership — translating executive vision into coordinated action across the entire business.</p>
-        <p>My career spans executive operations, project management, and field leadership across high-growth companies. I joined All Electric Construction & Communication as the company's first dedicated operations hire in 2023 and have been central to scaling the business from $10M to $55M in revenue — building the forecasting, reporting, operating cadence, and AI-automation infrastructure that made that growth possible.</p>
-        <p>I'm a U.S. Army veteran — Sergeant, Operation Iraqi Freedom — and Warrior Leadership Course graduate, top 10% of class. The discipline, accountability, and leadership under pressure that the military instilled shapes how I operate every day.</p>
-      </div>
-      <div class="about-right">
-        <div class="about-card">
-          <div class="about-card-label">What I do best</div>
-          <div class="about-card-text">Serve as the connective tissue between leadership and execution — ensuring that strategy translates into action, priorities are clear, and the organization moves as one.</div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-label">AI-Native Operations</div>
-          <div class="about-card-text">I've led company-wide AI and automation adoption across forecasting, reporting, document generation, contract review, and communications — replacing manual processes with scalable, AI-first workflows.</div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-label">Currently targeting</div>
-          <div class="about-card-text">Chief of Staff or VP/Director of Operations roles at high-growth technology companies. Remote-first. Compensation commensurate with scope and impact.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-inner">
-    <div class="section-label">Experience</div>
-    <h2 class="section-title">Professional<br><em>History</em></h2>
-
-    <!-- All Electric -->
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">All Electric Construction &amp; Communication</div>
-        <div class="exp-dates">Jan 2023 – Present</div>
-        <div class="exp-location">Milford, CT</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Director of Business Operations &nbsp;·&nbsp; Dec 2025–Present</div>
-        <ul class="exp-bullets">
-          <li>Own company operating cadence — weekly leadership reviews, quarterly planning cycles, and executive reporting — keeping strategy, priorities, and execution aligned across the organization.</li>
-          <li>Serve as executive partner to ownership, translating strategic priorities into operating plans across project management, field operations, finance, and vendors.</li>
-          <li>Build and maintain forecasting, reporting, and process infrastructure that improves leadership visibility into performance and risk and supports sustained revenue growth.</li>
-          <li>Partner with ownership on strategic planning and organizational design, including hiring strategy, team structure, and performance management.</li>
-          <li>Lead AI and automation adoption across forecasting, reporting, communications, contract review, and document generation — reducing manual work and standardizing key business processes.</li>
-          <li>Prepare ownership for municipal contract negotiations and institutional RFP presentations by developing executive materials, briefing points, and decision frameworks.</li>
-        </ul>
-        <div class="exp-sub-role">Operations Manager &nbsp;·&nbsp; Jan 2023–Dec 2025</div>
-        <ul class="exp-bullets">
-          <li>As the first dedicated operations hire, built project tracking, reporting, and coordination systems from the ground up — enabling leadership to scale with greater visibility and control.</li>
-          <li>Implemented CRM platform with API integrations, unifying operational data across departments and eliminating manual reporting gaps.</li>
-          <li>Led internal communication platform deployment, establishing structured workflows that improved cross-team visibility and reduced information silos.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- RW Dake -->
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">RW Dake Construction</div>
-        <div class="exp-dates">Nov 2021 – Jan 2023</div>
-        <div class="exp-location">Wallingford, CT</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Project Manager</div>
-        <ul class="exp-bullets">
-          <li>Held full P&amp;L accountability for a regional market — managing projects, personnel, warehouse operations, and estimating while maintaining cost control and delivery performance.</li>
-          <li>Delivered $10.1M in project volume at 19.1% gross profit in 2022 through disciplined cost management and schedule control.</li>
-          <li>Built a competitive subcontractor network from scratch; recruited and managed 30+ field personnel in a new market.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Pavarini -->
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">Pavarini Construction</div>
-        <div class="exp-dates">Sep 2019 – Nov 2021</div>
-        <div class="exp-location">Stamford, CT</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Superintendent</div>
-        <ul class="exp-bullets">
-          <li>Directed workforces of up to 60 people across multiple concurrent commercial projects, managing operations, budget, and schedule performance.</li>
-          <li>Led owner and designer meetings; managed all documentation, RFIs, and stakeholder communications across active projects.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- M. Frank Higgins -->
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">M. Frank Higgins &amp; Co.</div>
-        <div class="exp-dates">Jan 2018 – Sep 2019</div>
-        <div class="exp-location">Newington, CT</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Project Manager</div>
-        <ul class="exp-bullets">
-          <li>Managed project budgets of $7M+ with full accountability for cost control, procurement, and on-time delivery.</li>
-          <li>Maintained strong relationships with contractors, design teams, and end users from kickoff through closeout.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Earlier -->
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">Union Flooring Installations</div>
-        <div class="exp-dates">Oct 2016 – Jan 2018</div>
-        <div class="exp-location">Watertown, CT</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Project Manager / Estimator</div>
-        <ul class="exp-bullets">
-          <li>Managed estimating, subcontractor procurement, and scheduling across commercial installation contracts in Connecticut.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">AMC Environmental</div>
-        <div class="exp-dates">Apr 2014 – Oct 2016</div>
-        <div class="exp-location">Woodbridge, CT</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Environmental Project Manager</div>
-        <ul class="exp-bullets">
-          <li>Managed environmental construction and remediation projects from initiation through closeout across budgets, subcontractors, and client communications.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Military -->
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-company">United States Army</div>
-        <div class="exp-dates">Dec 2005 – Dec 2012</div>
-        <div class="exp-location">Sergeant</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Operation Iraqi Freedom &nbsp;·&nbsp; Warrior Leadership Course, Top 10%</div>
-        <ul class="exp-bullets">
-          <li>Completed a twelve-month deployment to Iraq (Operation Iraqi Freedom); received Army Achievement Medal and Army Commendation Medal.</li>
-          <li>Led and trained up to 30 soldiers; graduated Warrior Leadership Course in the top 10% of class.</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-label">Competencies</div>
-    <h2 class="section-title">Core <em>Skills</em></h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-card-icon">◈</div>
-        <div class="skill-card-title">Executive Leadership</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Executive Partnership</span>
-          <span class="skill-tag">Leadership Advisory</span>
-          <span class="skill-tag">Strategic Planning</span>
-          <span class="skill-tag">Executive Communications</span>
-          <span class="skill-tag">Stakeholder Management</span>
-          <span class="skill-tag">Change Management</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-icon">◉</div>
-        <div class="skill-card-title">Operations</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Operating Cadence Design</span>
-          <span class="skill-tag">Cross-Functional Execution</span>
-          <span class="skill-tag">Forecasting &amp; Reporting</span>
-          <span class="skill-tag">Budget &amp; Cost Control</span>
-          <span class="skill-tag">Vendor Management</span>
-          <span class="skill-tag">Workforce Planning</span>
-          <span class="skill-tag">Contract Administration</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-icon">⬡</div>
-        <div class="skill-card-title">Systems &amp; Tools</div>
-        <div class="skill-tags">
-          <span class="skill-tag">AI &amp; Workflow Automation</span>
-          <span class="skill-tag">CRM Implementation</span>
-          <span class="skill-tag">SOP Development</span>
-          <span class="skill-tag">RFP Strategy</span>
-          <span class="skill-tag">Operational Infrastructure</span>
-          <span class="skill-tag">Smartsheet</span>
-          <span class="skill-tag">Procore</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-label">Contact</div>
-    <h2 class="section-title">Let's <em>Connect</em></h2>
-    <div class="contact-grid">
-      <div>
-        <p class="contact-text">I'm actively exploring Chief of Staff and VP/Director of Operations roles at high-growth technology companies. If you're building something ambitious and need an operator who can run alongside leadership — I'd love to talk.</p>
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="contact-icon">✉</div>
-            <div>
-              <div class="contact-item-label">Email</div>
-              <div class="contact-item-val">blaze@blazegraham.com</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">⌖</div>
-            <div>
-              <div class="contact-item-label">Location</div>
-              <div class="contact-item-val">Milford, CT &nbsp;·&nbsp; Open to Remote</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-right">
-        <div class="contact-right-title">Ready to talk?</div>
-        <div class="contact-right-sub">The best way to reach me is directly by email. I respond promptly and am available for introductory calls at most times.</div>
-        <div class="contact-links">
-          <a href="mailto:blaze@blazegraham.com" class="contact-link" target="_blank" rel="noopener noreferrer">
-            Send an Email
-            <span class="contact-link-arrow">→</span>
-          </a>
-          <a href="https://www.linkedin.com/in/blaze-graham" class="contact-link" target="_blank" rel="noopener noreferrer">
-            Connect on LinkedIn
-            <span class="contact-link-arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-name">Blaze <span>Graham</span></div>
-  <div class="footer-copy">Chief of Staff &nbsp;·&nbsp; Director of Business Operations &nbsp;·&nbsp; Milford, CT</div>
-</footer>
-
-</body>
-</html>
+CHIEF OF STAFF  ·  DIRECTOR OF BUSINESS OPERATIONS
+Blaze
+Graham
+Strategic Operations & Executive Partnership
+Senior operations executive with 15+ years serving as the strategic and executional right hand to senior leadership. I build the systems, operating cadence, and cross-functional infrastructure that allow organizations to scale — and the people within them to lead.
+$55M
+REVENUE SCALED
+3×
+HEADCOUNT GROWTH
+15+
+YEARS EXPERIENCE
+VIEW EXPERIENCE
+GET IN TOUCH
+ABOUT
+Operator. Strategist. Force Multiplier.
+I'm a Director of Business Operations and Chief of Staff-level operator with 15+ years of experience building the systems, teams, and processes that allow organizations to scale. I specialize in serving as the operational right hand to founders and senior leadership — translating executive vision into coordinated action across the entire business.
+Since joining a high-growth company as its first dedicated operations hire in 2023, I've been central to scaling the business from $10M to $55M in revenue — building the forecasting, reporting, operating cadence, and AI-automation infrastructure that made that growth possible.
+I'm a U.S. Army veteran — Sergeant, Operation Iraqi Freedom — and Warrior Leadership Course graduate, top 10% of class. The discipline, accountability, and leadership under pressure that the military instilled shapes how I operate every day.
+WHAT I DO BEST
+Serve as the connective tissue between leadership and execution — ensuring that strategy translates into action, priorities are clear, and the organization moves as one.
+AI-NATIVE OPERATIONS
+I've led company-wide AI and automation adoption across forecasting, reporting, document generation, contract review, and communications — replacing manual processes with scalable, AI-first workflows.
+CURRENTLY TARGETING
+Chief of Staff or VP/Director of Operations roles at high-growth technology companies. Remote-first. Compensation commensurate with scope and impact.
+EXPERIENCE
+Professional History
+All Electric Construction & Communication
+Jan 2023 – Present
+Milford, CT
+Director of Business Operations  ·  Dec 2025–Present
+	•	Own company operating cadence — weekly leadership reviews, quarterly planning cycles, and executive reporting — keeping strategy, priorities, and execution aligned across the organization.
+	•	Serve as executive partner to ownership, translating strategic priorities into operating plans across project management, field operations, finance, and vendors.
+	•	Build and maintain forecasting, reporting, and process infrastructure that improves leadership visibility into performance and risk and supports sustained revenue growth.
+	•	Partner with ownership on strategic planning and organizational design, including hiring strategy, team structure, and performance management.
+	•	Lead AI and automation adoption across forecasting, reporting, communications, contract review, and document generation — reducing manual work and standardizing key business processes.
+	•	Prepare ownership for municipal contract negotiations and institutional RFP presentations by developing executive materials, briefing points, and decision frameworks.
+Operations Manager  ·  Jan 2023–Dec 2025
+	•	As the first dedicated operations hire, built project tracking, reporting, and coordination systems from the ground up — enabling leadership to scale with greater visibility and control.
+	•	Implemented CRM platform with API integrations, unifying operational data across departments and eliminating manual reporting gaps.
+	•	Led internal communication platform deployment, establishing structured workflows that improved cross-team visibility and reduced information silos.
+RW Dake Construction
+Nov 2021 – Jan 2023
+Wallingford, CT
+Project Manager
+	•	Held full P&L accountability for a regional market — managing projects, personnel, warehouse operations, and estimating while maintaining cost control and delivery performance.
+	•	Delivered $10.1M in project volume at 19.1% gross profit in 2022 through disciplined cost management and schedule control.
+	•	Built a competitive subcontractor network from scratch; recruited and managed 30+ field personnel in a new market.
+Pavarini Construction
+Sep 2019 – Nov 2021
+Stamford, CT
+Superintendent
+	•	Directed workforces of up to 60 people across multiple concurrent commercial projects, managing operations, budget, and schedule performance.
+	•	Led owner and designer meetings; managed all documentation, RFIs, and stakeholder communications across active projects.
+M. Frank Higgins & Co.
+Jan 2018 – Sep 2019
+Newington, CT
+Project Manager
+	•	Managed project budgets of $7M+ with full accountability for cost control, procurement, and on-time delivery.
+	•	Maintained strong relationships with contractors, design teams, and end users from kickoff through closeout.
+Union Flooring Installations
+Oct 2016 – Jan 2018
+Watertown, CT
+Project Manager / Estimator
+	•	Managed estimating, subcontractor procurement, and scheduling across commercial installation contracts in Connecticut.
+AMC Environmental
+Apr 2014 – Oct 2016
+Woodbridge, CT
+Environmental Project Manager
+	•	Managed environmental construction and remediation projects from initiation through closeout across budgets, subcontractors, and client communications.
+United States Army
+Dec 2005 – Dec 2012
+Sergeant
+Operation Iraqi Freedom  ·  Warrior Leadership Course, Top 10%
+	•	Completed a twelve-month deployment to Iraq (Operation Iraqi Freedom); received Army Achievement Medal and Army Commendation Medal.
+	•	Led and trained up to 30 soldiers; graduated Warrior Leadership Course in the top 10% of class.
+COMPETENCIES
+Core Skills
+◈
+EXECUTIVE LEADERSHIP
+Executive Partnership
+Leadership Advisory
+Strategic Planning
+Executive Communications
+Stakeholder Management
+Change Management
+◉
+OPERATIONS
+Operating Cadence Design
+Cross-Functional Execution
+Forecasting & Reporting
+Budget & Cost Control
+Vendor Management
+Workforce Planning
+Contract Administration
+⬡
+SYSTEMS & TOOLS
+AI & Workflow Automation
+CRM Implementation
+SOP Development
+RFP Strategy
+Operational Infrastructure
+Smartsheet
+Procore
+CONTACT
+Let's Connect
+I'm actively exploring Chief of Staff and VP/Director of Operations roles at high-growth technology companies. If you're building something ambitious and need an operator who can run alongside leadership — I'd love to talk.
+✉
+EMAIL
+blaze@blazegraham.com
+⌖
+LOCATION
+Milford, CT  ·  Open to Remote
+Ready to talk?
+The best way to reach me is directly by email. I respond promptly and am available for introductory calls at most times.
+Send an Email
+→
+Connect on LinkedIn
+→
+Blaze Graham
+Chief of Staff  ·  Director of Business Operations  ·  Milford, CT
